@@ -1,0 +1,78 @@
+# Landing de venta (proatiende.com.ar) en el namespace consultorio: nginx estatico. El edge le pasa solo el host raiz.
+# Se aplica a mano una vez (kubectl apply -f k8s/landing.yaml); despues el CI solo cambia la imagen por digest.
+# El edge, la NetworkPolicy y el permiso del CI son compartidos y viven en consultorio-api/deploy.
+# Sin kustomize: la imagen va con la ruta completa del registry interno (proyecto GitLab consult/proatiende-landing).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consultorio-landing
+  namespace: consultorio
+  labels: { app: consultorio-landing }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: consultorio-landing }
+  template:
+    metadata:
+      labels: { app: consultorio-landing }
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - { key: kubernetes.io/hostname, operator: In, values: [aclpsvkb01, aclpsvkb03, acsvkbma02] }   # master 2 solo de respaldo; kb02 salio del cluster
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - { key: kubernetes.io/hostname, operator: In, values: [aclpsvkb01, aclpsvkb03] }
+      tolerations:
+        - { key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule }
+        - { key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 60 }
+        - { key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 60 }
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: consultorio-landing
+          image: 10.10.9.17:5050/consult/proatiende-landing:sin-publicar   # el CI lo reemplaza con kubectl set image ...@<digest>
+          imagePullPolicy: Always
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: nginx-cache, mountPath: /var/cache/nginx }
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 64Mi }
+      volumes:
+        - { name: tmp, emptyDir: {} }
+        - { name: nginx-cache, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: consultorio-landing
+  namespace: consultorio
+  labels: { app: consultorio-landing }
+spec:
+  type: ClusterIP
+  selector: { app: consultorio-landing }
+  ports:
+    - { name: http, port: 80, targetPort: 8080 }

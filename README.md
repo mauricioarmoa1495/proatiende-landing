@@ -24,8 +24,18 @@ Igual que el resto de ProAtiende: push a `main` del proyecto GitLab `consult/pro
 (`.gitlab-ci.yml`) construye la imagen con Kaniko, la sube al registry interno y la fija por digest en el Deployment
 `consultorio-landing` del namespace `consultorio`.
 
-El Deployment, su Service y la ruta `proatiende.com.ar` del edge (`www.` redirige al raíz) están en el repositorio de la
-API: `consultorio-api/deploy/k8s/landing.yaml` y `consultorio-api/deploy/edge/nginx.conf`.
+El Deployment y el Service están en `k8s/landing.yaml`: se aplican a mano una sola vez y después el CI solo cambia la
+imagen. La primera vez, en la VM:
+
+```sh
+kubectl apply -f k8s/landing.yaml
+```
+
+El pod queda en ImagePullBackOff hasta que corre el pipeline (o reintentar su job `deploy`).
+
+Lo compartido con el resto de ProAtiende está en el repositorio de la API (`consultorio-api/deploy`): la ruta
+`proatiende.com.ar` del edge (`www.` redirige al raíz), la NetworkPolicy que deja pasar al edge y el permiso del CI para
+desplegar `consultorio-landing`. Tiene que estar aplicado antes del primer deploy.
 
 La política de seguridad de contenido (CSP) de `docker/nginx.conf` solo permite recursos propios: si se agrega un
 script, fuente o imagen externa, hay que sumarlo ahí.

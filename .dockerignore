@@ -4,3 +4,4 @@
 README.md
 Dockerfile
 .gitlab-ci.yml
+k8s/
