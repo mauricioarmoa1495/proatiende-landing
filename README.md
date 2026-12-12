@@ -12,21 +12,20 @@ Web de venta de ProAtiende (https://proatiende.com.ar). Sitio estático en HTML,
 ## Probarla en local
 
 ```sh
-docker build -t proatiende/landing:actual .
-docker run --rm -p 8080:80 proatiende/landing:actual
+docker build -t proatiende/landing:local .
+docker run --rm -p 8088:8080 proatiende/landing:local
 ```
 
-Abrir http://localhost:8080.
+Abrir http://localhost:8088. Sin Docker alcanza con un servidor estático (`python -m http.server 8088`), pero sin las cabeceras de `docker/nginx.conf`.
 
 ## Publicarla en el k3s
 
-En el servidor, con el repositorio clonado:
+Igual que el resto de ProAtiende: push a `main` del proyecto GitLab `consult/proatiende-landing` y el pipeline
+(`.gitlab-ci.yml`) construye la imagen con Kaniko, la sube al registry interno y la fija por digest en el Deployment
+`consultorio-landing` del namespace `consultorio`.
 
-```sh
-git pull
-docker build -t proatiende/landing:actual .
-docker save proatiende/landing:actual | sudo k3s ctr images import -
-kubectl -n proatiende rollout restart deployment/landing
-```
+El Deployment, su Service y la ruta `proatiende.com.ar` del edge (`www.` redirige al raíz) están en el repositorio de la
+API: `consultorio-api/deploy/k8s/landing.yaml` y `consultorio-api/deploy/edge/nginx.conf`.
 
-El despliegue `landing` y el Ingress (`proatiende.com.ar` → landing) están en el repositorio de la aplicación (`k8s/landing.yaml` y `k8s/ingress.yaml`).
+La política de seguridad de contenido (CSP) de `docker/nginx.conf` solo permite recursos propios: si se agrega un
+script, fuente o imagen externa, hay que sumarlo ahí.

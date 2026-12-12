@@ -54,6 +54,7 @@
     display: none;
     flex-direction: column;
     justify-content: center;
+    align-items: stretch;   /* el navegador da flex-start a los button: sin esto las lineas miden 0 de ancho */
     gap: 0.6rem;
     width: 4.4rem;
     height: 4.4rem;

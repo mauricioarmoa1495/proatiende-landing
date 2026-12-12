@@ -1,0 +1,67 @@
+# CI de proatiende-landing (sitio estatico): Kaniko -> registry interno -> kubectl set image.
+# Proyecto GitLab consult/proatiende-landing: $CI_REGISTRY_IMAGE coincide con la imagen de los manifiestos.
+# Variable de CI requerida: KUBECONFIG (File, protegida, del grupo consult) con el kubeconfig de la
+# ServiceAccount consultorio-ci (ver consultorio-api/deploy/k8s/ci-rbac.yaml).
+# La auth del registry viene montada por el runner en /kaniko/.docker (Secret kaniko-docker-config).
+stages: [build, deploy]
+
+variables:
+  IMAGE: $CI_REGISTRY_IMAGE
+  # Espejo de las imagenes base en el registry interno (proyecto publico consult/imagenes-base):
+  # el CI no depende de Docker Hub ni de gcr.io. Para subir una version, copiarla antes con skopeo
+  # (runbook "Imagenes base") y cambiar tag Y digest aca (el digest
+  # lo da skopeo inspect tras copiar) y el tag en el Dockerfile. Nunca tag mutable: van fijadas por digest.
+  BASE: "$CI_REGISTRY/consult/imagenes-base"
+
+build:
+  stage: build
+  tags: [consultorio-kb04]
+  # Nunca dos builds a la vez.
+  resource_group: consultorio-build
+  image:
+    # Version fija; REVISAR al instalar. Kaniko (GoogleContainerTools) esta ARCHIVADO: pendiente
+    # reemplazarlo (p. ej. fork mantenido de Chainguard, Buildah o BuildKit rootless).
+    name: $BASE/kaniko-executor:v1.23.2-debug@sha256:fb6d29da5792b6b9886bb132d1bb600bec79a47a31e4c152df3e52de9c561a44
+    entrypoint: [""]
+  script:
+    - /kaniko/executor
+        --context "$CI_PROJECT_DIR"
+        --dockerfile "$CI_PROJECT_DIR/Dockerfile"
+        --destination "$IMAGE:$CI_COMMIT_SHA"
+        --insecure-registry="$CI_REGISTRY"
+        --skip-tls-verify-registry="$CI_REGISTRY"
+        --build-arg "NGINX_IMAGE=$BASE/nginx-unprivileged:1.28.0-alpine@sha256:a6bd0e0995ab4723fb65068665f8016decb67dc6a6a32eddc415c7d1229cada6"
+        --cache=true
+        --cache-repo="$IMAGE/cache"
+        --snapshot-mode=redo
+        --use-new-run
+        --compressed-caching=false
+        --skip-unused-stages
+        --digest-file "$CI_PROJECT_DIR/digest.txt"
+  # El digest viaja como artefacto y el deploy fija la imagen por digest (no por tag mutable).
+  artifacts:
+    paths: [digest.txt]
+    expire_in: 1 day
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+deploy:
+  stage: deploy
+  tags: [consultorio-kb04]
+  resource_group: consultorio-deploy
+  image:
+    # Imagen mantenida con shell y kubectl, version fija; REVISAR al instalar (que el minor
+    # coincida con el del cluster k3s, +/-1).
+    name: $BASE/k8s:1.30.14@sha256:e89ce9fb217b81abb12a4e75ee56cd4b951133f321c00ebbf748a95c5ed6823f
+    entrypoint: [""]
+  needs:
+    - job: build
+      artifacts: true
+  script:
+    - test -n "$KUBECONFIG" || { echo "falta la variable KUBECONFIG (File) en GitLab" >&2; exit 1; }
+    - DIGEST="$(cat digest.txt)"
+    - case "$DIGEST" in sha256:*) ;; *) echo "digest invalido ($DIGEST)" >&2; exit 1 ;; esac
+    - kubectl -n consultorio set image deployment/consultorio-landing consultorio-landing="$IMAGE@$DIGEST"
+    - kubectl -n consultorio rollout status deployment/consultorio-landing --timeout=240s
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
