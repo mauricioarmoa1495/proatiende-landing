@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProAtiende · Web y turnos online para profesionales</title>
+    <meta name="description"
+        content="Tu web profesional con turnos online, agenda y la ficha de cada paciente o cliente. Reservan solos, a cualquier hora. Sin comisión por turno.">
+    <link rel="canonical" href="https://proatiende.com.ar/">
+    <meta name="theme-color" content="#0b1f5c">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="ProAtiende">
+    <meta property="og:title" content="ProAtiende · Mientras vos atendés, tu web también atiende">
+    <meta property="og:description"
+        content="Web profesional con turnos online, agenda y fichas de tus pacientes o clientes. Sin comisión por turno.">
+    <meta property="og:url" content="https://proatiende.com.ar/">
+    <meta property="og:image" content="https://proatiende.com.ar/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="img/isotipo.svg">
+    <link rel="apple-touch-icon" href="img/icono-apple.png">
+
+    <link rel="preload" href="fonts/lexend-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/lexend-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css?v=20261124c">
+    <link rel="stylesheet" href="css/secciones.css?v=20261124c">
+    <link rel="stylesheet" href="css/maquetas.css?v=20261124c">
+    <link rel="stylesheet" href="css/escena.css?v=20261124c">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Organization",
+                    "name": "ProAtiende",
+                    "url": "https://proatiende.com.ar/",
+                    "logo": "https://proatiende.com.ar/img/logo.png",
+                    "email": "hola@proatiende.com.ar",
+                    "areaServed": "AR"
+                },
+                {
+                    "@type": "SoftwareApplication",
+                    "name": "ProAtiende",
+                    "applicationCategory": "BusinessApplication",
+                    "operatingSystem": "Web",
+                    "description": "Web profesional con turnos online, agenda y fichas con historial para profesionales independientes de cualquier rubro."
+                }
+            ]
+        }
+    </script>
+</head>
+
+<body data-whatsapp="" data-email="hola@proatiende.com.ar">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera" data-cabecera>
+        <div class="contenedor cabecera__interior">
+            <a class="cabecera__marca" href="#inicio" aria-label="ProAtiende, ir al inicio">
+                <img src="img/logo.png" alt="ProAtiende" width="132" height="40">
+            </a>
+
+            <button type="button" class="cabecera__menu" aria-expanded="false" aria-controls="navegacion"
+                data-abrir-menu>
+                <span class="cabecera__menu-linea"></span>
+                <span class="cabecera__menu-linea"></span>
+                <span class="visualmente-oculto">Abrir menú</span>
+            </button>
+
+            <nav class="cabecera__nav" id="navegacion" aria-label="Principal" data-navegacion>
+                <ul class="cabecera__enlaces">
+                    <li><a href="#funciones">Funciones</a></li>
+                    <li><a href="#especialidades">Especialidades</a></li>
+                    <li><a href="#como-empezar">Cómo empezar</a></li>
+                    <li><a href="#planes">Planes</a></li>
+                    <li><a href="#preguntas">Preguntas</a></li>
+                </ul>
+                <a class="boton boton--secundario boton--pequeno" href="#contacto" data-whatsapp-enlace
+                    data-mensaje="Hola, quiero conocer ProAtiende.">WhatsApp</a>
+                <a class="boton boton--primario boton--pequeno" href="#contacto">Pedí una demo</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <section class="portada" id="inicio" aria-labelledby="portada-titulo">
+            <div class="contenedor portada__interior">
+                <div class="portada__texto">
+                    <p class="antetitulo">Web y turnos online para profesionales</p>
+                    <h1 class="portada__titulo" id="portada-titulo">
+                        Mientras vos atendés, tu web <span class="trazo">también atiende</span>.
+                    </h1>
+                    <p class="portada__bajada">
+                        ProAtiende es tu web profesional con turnos online, agenda y la ficha de cada paciente o cliente con su historial. Reservan solos, a cualquier hora, y a vos te llega el aviso.
+                    </p>
+
+                    <div class="portada__acciones">
+                        <a class="boton boton--primario" href="https://demo.proatiende.com.ar" target="_blank"
+                            rel="noopener">Ver la demo</a>
+                        <a class="boton boton--secundario" href="#contacto" data-whatsapp-enlace
+                            data-mensaje="Hola, quiero conocer ProAtiende.">Escribinos por WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="portada__visual">
+                    <p class="visualmente-oculto">
+                        Animación: una paciente entra a la web de la profesional, elige la modalidad, el día y el
+                        horario, deja sus datos y confirma el turno. A la profesional le llega el aviso y el miércoles se
+                        encuentran en la consulta.
+                    </p>
+
+                    <div class="escena" data-escena data-estado="final" aria-hidden="true">
+                        <figure class="escena__foto">
+                            <img class="escena__imagen" data-foto="inicio" src="img/inicio-paciente.webp" alt=""
+                                width="1280" height="800">
+                            <img class="escena__imagen escena__imagen--activa" data-foto="presencial"
+                                src="img/encuentro-presencial.webp" alt="" width="1280" height="800"
+                                fetchpriority="high">
+                            <img class="escena__imagen" data-foto="online" src="img/encuentro-online.webp" alt=""
+                                width="1280" height="800" loading="lazy">
+                        </figure>
+
+                        <div class="flotante escena__aviso">
+                            <span class="flotante__avatar">LM</span>
+                            <span class="flotante__textos">
+                                <span class="flotante__etiqueta">Nuevo turno</span>
+                                <span class="flotante__titulo">Laura Méndez</span>
+                                <span class="flotante__detalle" data-texto="detalle">Mié 25 · 12:00 · Presencial</span>
+                            </span>
+                        </div>
+
+                        <p class="escena__encuentro">
+                            <b>Miércoles 25 · 12:00</b>
+                            <span data-texto="encuentro">Lic. Ana Ruiz recibe a Laura en su consultorio</span>
+                        </p>
+
+                        <div class="maqueta maqueta--telefono escena__telefono" data-telefono>
+                            <div class="telefono__pantalla escena__pantallas">
+                                <div class="pantalla" data-pantalla="web">
+                                    <img class="pantalla__avatar" src="img/avatar-profesional.webp" alt="" width="64"
+                                        height="64">
+                                    <p class="pantalla__nombre">Lic. Ana Ruiz</p>
+                                    <p class="pantalla__texto">Psicóloga · Online y presencial</p>
+                                    <p class="pantalla__frase">«Acompañamiento cercano para atravesar lo que te pasa.»</p>
+                                    <span class="pantalla__boton" data-objetivo>Sacar turno</span>
+                                </div>
+
+                                <div class="pantalla" data-pantalla="modalidad">
+                                    <p class="pantalla__titulo">¿Cómo preferís la sesión?</p>
+                                    <span class="pantalla__opcion" data-opcion="presencial" data-objetivo>
+                                        <b>Presencial</b>
+                                        Palermo, CABA
+                                    </span>
+                                    <span class="pantalla__opcion" data-opcion="online">
+                                        <b>Online</b>
+                                        Videollamada
+                                    </span>
+                                </div>
+
+                                <div class="pantalla" data-pantalla="dia">
+                                    <p class="pantalla__titulo">Elegí el día</p>
+                                    <p class="pantalla__texto">Noviembre</p>
+                                    <div class="pantalla__dias">
+                                        <span class="pantalla__dia pantalla__dia--cerrado">L<b>23</b></span>
+                                        <span class="pantalla__dia pantalla__dia--libre">M<b>24</b></span>
+                                        <span class="pantalla__dia pantalla__dia--libre" data-objetivo>M<b>25</b></span>
+                                        <span class="pantalla__dia pantalla__dia--libre">J<b>26</b></span>
+                                        <span class="pantalla__dia pantalla__dia--cerrado">V<b>27</b></span>
+                                        <span class="pantalla__dia pantalla__dia--cerrado">S<b>28</b></span>
+                                        <span class="pantalla__dia pantalla__dia--cerrado">D<b>29</b></span>
+                                    </div>
+                                    <p class="pantalla__nota">Solo ves los días con horarios libres.</p>
+                                </div>
+
+                                <div class="pantalla" data-pantalla="hora">
+                                    <p class="pantalla__titulo">Miércoles 25</p>
+                                    <p class="pantalla__texto">Horarios libres</p>
+                                    <div class="pantalla__horas">
+                                        <span class="pantalla__hora">10:00</span>
+                                        <span class="pantalla__hora">11:00</span>
+                                        <span class="pantalla__hora" data-objetivo>12:00</span>
+                                        <span class="pantalla__hora">15:00</span>
+                                        <span class="pantalla__hora">16:00</span>
+                                        <span class="pantalla__hora">18:00</span>
+                                    </div>
+                                </div>
+
+                                <div class="pantalla" data-pantalla="datos">
+                                    <p class="pantalla__titulo">Tus datos</p>
+                                    <span class="pantalla__campo">
+                                        Nombre
+                                        <b data-escribir="Laura Méndez">Laura Méndez</b>
+                                    </span>
+                                    <span class="pantalla__campo">
+                                        Teléfono
+                                        <b data-escribir="11 4567 8910">11 4567 8910</b>
+                                    </span>
+                                    <span class="pantalla__boton" data-objetivo>Confirmar turno</span>
+                                </div>
+
+                                <div class="pantalla pantalla--visible" data-pantalla="listo">
+                                    <span class="pantalla__check"></span>
+                                    <p class="pantalla__titulo">¡Turno confirmado!</p>
+                                    <p class="pantalla__texto" data-texto="detalle">Miércoles 25 · 12:00 · Presencial</p>
+                                    <span class="pantalla__chip">Agregar a Google Calendar</span>
+                                </div>
+                            </div>
+                            <span class="escena__dedo" data-dedo></span>
+                        </div>
+                    </div>
+
+                    <p class="escena__relato" data-relato aria-hidden="true">
+                        Reservan solos, a vos te llega el aviso y se encuentran en la consulta.
+                    </p>
+
+                    <ul class="portada__garantias">
+                        <li>Sin comisión por turno</li>
+                        <li>Con tu propio dominio</li>
+                        <li>Te ayudamos a cargar todo</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="cinta" aria-label="Profesiones que usan ProAtiende">
+            <div class="cinta__pista">
+                <ul class="cinta__lista">
+                    <li>Psicología</li>
+                    <li>Nutrición</li>
+                    <li>Kinesiología</li>
+                    <li>Odontología</li>
+                    <li>Fonoaudiología</li>
+                    <li>Psicopedagogía</li>
+                    <li>Medicina clínica</li>
+                    <li>Dermatología</li>
+                    <li>Estética</li>
+                    <li>Abogacía</li>
+                    <li>Escribanía</li>
+                    <li>Contabilidad</li>
+                    <li>Asesoría financiera</li>
+                    <li>Arquitectura</li>
+                    <li>Coaching</li>
+                    <li>Entrenamiento personal</li>
+                    <li>Terapias complementarias</li>
+                </ul>
+                <ul class="cinta__lista" aria-hidden="true">
+                    <li>Psicología</li>
+                    <li>Nutrición</li>
+                    <li>Kinesiología</li>
+                    <li>Odontología</li>
+                    <li>Fonoaudiología</li>
+                    <li>Psicopedagogía</li>
+                    <li>Medicina clínica</li>
+                    <li>Dermatología</li>
+                    <li>Estética</li>
+                    <li>Abogacía</li>
+                    <li>Escribanía</li>
+                    <li>Contabilidad</li>
+                    <li>Asesoría financiera</li>
+                    <li>Arquitectura</li>
+                    <li>Coaching</li>
+                    <li>Entrenamiento personal</li>
+                    <li>Terapias complementarias</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="seccion rubros" id="especialidades" aria-labelledby="rubros-titulo">
+            <div class="contenedor">
+                <header class="seccion__cabecera" data-revelar>
+                    <p class="antetitulo">Especialidades</p>
+                    <h2 class="seccion__titulo" id="rubros-titulo">Para cualquier profesional que trabaja con turnos</h2>
+                    <p class="seccion__bajada">Cada disciplina tiene su ritmo. ProAtiende se adapta a cómo atendés vos.</p>
+                </header>
+
+                <div class="rubros__tarjetas">
+                    <article class="rubro" data-revelar>
+                        <img class="rubro__foto" src="img/rubro-kinesiologia.webp"
+                            alt="Kinesiólogo junto a una paciente en su consultorio" width="720" height="540"
+                            loading="lazy">
+                        <div class="rubro__cuerpo">
+                            <p class="rubro__nombre">Kinesiología</p>
+                            <h3 class="rubro__titulo">Las sesiones de la obra social, bajo control</h3>
+                            <p>Cargás cuántas sesiones autorizó la obra social y el panel te avisa cuando se están por
+                                terminar, para pedir la renovación a tiempo.</p>
+                        </div>
+                    </article>
+
+                    <article class="rubro" data-revelar>
+                        <img class="rubro__foto" src="img/rubro-nutricion.webp"
+                            alt="Nutricionista escribiendo un plan alimentario" width="720" height="540" loading="lazy">
+                        <div class="rubro__cuerpo">
+                            <p class="rubro__nombre">Nutrición</p>
+                            <h3 class="rubro__titulo">Controles que se agendan de una vez</h3>
+                            <p>Agendás los controles cada una o dos semanas en un solo paso y adjuntás el plan
+                                alimentario en PDF a la historia del paciente.</p>
+                        </div>
+                    </article>
+
+                    <article class="rubro" data-revelar>
+                        <img class="rubro__foto" src="img/rubro-odontologia.webp"
+                            alt="Odontóloga junto al sillón de su consultorio" width="720" height="540" loading="lazy">
+                        <div class="rubro__cuerpo">
+                            <p class="rubro__nombre">Odontología</p>
+                            <h3 class="rubro__titulo">La ficha completa de cada paciente</h3>
+                            <p>Guardás fotos, radiografías escaneadas y notas de cada consulta, y tus pacientes sacan
+                                turno desde el celular.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="rubros__otros" data-revelar>
+                    Y muchas profesiones más: si trabajás con turnos, ProAtiende es para vos.
+                </p>
+            </div>
+        </section>
+
+        <section class="seccion" id="funciones" aria-labelledby="funciones-titulo">
+            <div class="contenedor">
+                <header class="seccion__cabecera" data-revelar>
+                    <p class="antetitulo">Funciones</p>
+                    <h2 class="seccion__titulo" id="funciones-titulo">
+                        Todo lo que hoy resolvés por WhatsApp, ordenado en un solo lugar
+                    </h2>
+                    <p class="seccion__bajada">
+                        Se terminaron los audios eternos de «¿Qué horarios tenés?», las idas y vueltas para
+                        reprogramar y la agenda de papel llena de tachones.
+                    </p>
+                </header>
+
+                <article class="funcion funcion--muestra" data-revelar>
+                    <div class="funcion__texto funcion__texto--doble">
+                        <div>
+                            <p class="funcion__etiqueta">Turnos online</p>
+                            <h3 class="funcion__titulo">Reservan solos, las 24 horas</h3>
+                            <p>
+                                Marcás tus horarios de atención online y presencial, cuánto dura cada turno y el descanso entre uno y otro. Quien te consulta elige día y hora desde el celular, sin registrarse y sin llamarte.
+                            </p>
+                        </div>
+                        <div>
+                        <ul class="lista">
+                            <li>Nadie puede reservar encima de otro turno, aunque sea de la otra modalidad.</li>
+                            <li>Tus vacaciones bloquean el calendario solas.</li>
+                            <li>Te llega un email con cada reserva nueva.</li>
+                            <li>Quien reserva agenda su turno en Google Calendar con un toque.</li>
+                        </ul>
+                        <p class="funcion__pista">Probá la muestra: marcá horarios en la grilla y sacá un turno desde el
+                            celular.</p>
+                        </div>
+                    </div>
+
+                    <div class="muestra" data-muestra-turnos>
+                        <div class="muestra__panel">
+                        <p class="muestra__rotulo">Tu panel</p>
+                        <div class="maqueta maqueta--panel" role="group" aria-label="Muestra: tus horarios de atención">
+                            <div class="horario">
+                                <div class="horario__barra">
+                                <div class="horario__pestanas">
+                                    <button type="button" class="horario__pestana horario__pestana--activa"
+                                        data-pestana="online" aria-pressed="true">Online</button>
+                                    <button type="button" class="horario__pestana" data-pestana="presencial"
+                                        aria-pressed="false">Presencial</button>
+                                </div>
+                                <button type="button" class="vacaciones" data-vacaciones aria-pressed="false">
+                                    <span class="vacaciones__pista" aria-hidden="true"></span>
+                                    Modo vacaciones
+                                </button>
+                                </div>
+                                <div class="horario__datos">
+                                    <span>Turno <b>50 min</b></span>
+                                    <span>Descanso <b>10 min</b></span>
+                                </div>
+                                <div class="horario__rejilla">
+                                    <span class="horario__cabeza"></span>
+                                    <span class="horario__cabeza">Lun</span>
+                                    <span class="horario__cabeza">Mar</span>
+                                    <span class="horario__cabeza">Mié</span>
+                                    <span class="horario__cabeza">Jue</span>
+                                    <span class="horario__cabeza">Vie</span>
+
+                                    <span class="horario__hora">09:00</span>
+                                    <button type="button" class="celda celda--si" data-dia="0" data-hora="09:00"
+                                        aria-pressed="true" aria-label="Lunes 09:00"></button>
+                                    <button type="button" class="celda" data-dia="1" data-hora="09:00"
+                                        aria-pressed="false" aria-label="Martes 09:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="2" data-hora="09:00"
+                                        aria-pressed="true" aria-label="Miércoles 09:00"></button>
+                                    <button type="button" class="celda" data-dia="3" data-hora="09:00"
+                                        aria-pressed="false" aria-label="Jueves 09:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="4" data-hora="09:00"
+                                        aria-pressed="true" aria-label="Viernes 09:00"></button>
+
+                                    <span class="horario__hora">10:00</span>
+                                    <button type="button" class="celda celda--si" data-dia="0" data-hora="10:00"
+                                        aria-pressed="true" aria-label="Lunes 10:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="1" data-hora="10:00"
+                                        aria-pressed="true" aria-label="Martes 10:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="2" data-hora="10:00"
+                                        aria-pressed="true" aria-label="Miércoles 10:00"></button>
+                                    <button type="button" class="celda" data-dia="3" data-hora="10:00"
+                                        aria-pressed="false" aria-label="Jueves 10:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="4" data-hora="10:00"
+                                        aria-pressed="true" aria-label="Viernes 10:00"></button>
+
+                                    <span class="horario__hora">11:00</span>
+                                    <button type="button" class="celda celda--si" data-dia="0" data-hora="11:00"
+                                        aria-pressed="true" aria-label="Lunes 11:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="1" data-hora="11:00"
+                                        aria-pressed="true" aria-label="Martes 11:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="2" data-hora="11:00"
+                                        aria-pressed="true" aria-label="Miércoles 11:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="3" data-hora="11:00"
+                                        aria-pressed="true" aria-label="Jueves 11:00"></button>
+                                    <button type="button" class="celda" data-dia="4" data-hora="11:00"
+                                        aria-pressed="false" aria-label="Viernes 11:00"></button>
+
+                                    <span class="horario__hora">12:00</span>
+                                    <button type="button" class="celda" data-dia="0" data-hora="12:00"
+                                        aria-pressed="false" aria-label="Lunes 12:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="1" data-hora="12:00"
+                                        aria-pressed="true" aria-label="Martes 12:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="2" data-hora="12:00"
+                                        aria-pressed="true" aria-label="Miércoles 12:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="3" data-hora="12:00"
+                                        aria-pressed="true" aria-label="Jueves 12:00"></button>
+                                    <button type="button" class="celda" data-dia="4" data-hora="12:00"
+                                        aria-pressed="false" aria-label="Viernes 12:00"></button>
+
+                                    <span class="horario__hora">15:00</span>
+                                    <button type="button" class="celda celda--si" data-dia="0" data-hora="15:00"
+                                        aria-pressed="true" aria-label="Lunes 15:00"></button>
+                                    <button type="button" class="celda" data-dia="1" data-hora="15:00"
+                                        aria-pressed="false" aria-label="Martes 15:00"></button>
+                                    <button type="button" class="celda" data-dia="2" data-hora="15:00"
+                                        aria-pressed="false" aria-label="Miércoles 15:00"></button>
+                                    <button type="button" class="celda celda--si" data-dia="3" data-hora="15:00"
+                                        aria-pressed="true" aria-label="Jueves 15:00"></button>
+                                    <button type="button" class="celda" data-dia="4" data-hora="15:00"
+                                        aria-pressed="false" aria-label="Viernes 15:00"></button>
+                                </div>
+                            </div>
+
+                            <div class="aviso-email" data-aviso-email hidden>
+                                <span class="aviso-email__sobre" aria-hidden="true"></span>
+                                <span class="aviso-email__texto">
+                                    <b>Te llegó un email: nuevo turno</b>
+                                    <small data-aviso-detalle></small>
+                                </span>
+                            </div>
+                        </div>
+                        </div>
+
+                        <div class="muestra__celular">
+                        <p class="muestra__rotulo">Lo que ve quien reserva</p>
+                        <div class="maqueta maqueta--telefono" role="group"
+                            aria-label="Muestra: así reservan desde el celular">
+                            <div class="telefono__pantalla">
+                                <div class="reserva__vista" data-vista-reserva>
+                                    <p class="reserva__profesional">Sacá tu turno</p>
+                                    <p class="reserva__paso">¿Presencial u online?</p>
+                                    <div class="reserva__modalidades">
+                                        <button type="button" class="reserva__modalidad reserva__modalidad--elegida"
+                                            data-modalidad="presencial" aria-pressed="true">Presencial</button>
+                                        <button type="button" class="reserva__modalidad" data-modalidad="online"
+                                            aria-pressed="false">Online</button>
+                                    </div>
+                                    <p class="reserva__paso">Elegí el día</p>
+                                    <div class="reserva__dias">
+                                        <button type="button" class="reserva__dia" data-dia="0">L<b>23</b></button>
+                                        <button type="button" class="reserva__dia" data-dia="1">M<b>24</b></button>
+                                        <button type="button" class="reserva__dia reserva__dia--elegido" data-dia="2">M<b>25</b></button>
+                                        <button type="button" class="reserva__dia" data-dia="3">J<b>26</b></button>
+                                        <button type="button" class="reserva__dia" data-dia="4">V<b>27</b></button>
+                                    </div>
+                                    <p class="reserva__paso">Horarios libres</p>
+                                    <div class="reserva__horas" data-horas>
+                                        <span class="reserva__hora">11:00</span>
+                                        <span class="reserva__hora reserva__hora--elegida">12:00</span>
+                                    </div>
+                                    <p class="reserva__vacio" data-sin-horas hidden>Ese día no quedan horarios libres.</p>
+                                    <p class="reserva__vacio reserva__vacio--vacaciones" data-en-vacaciones hidden>
+                                        Ahora no estoy tomando turnos. Volvé a mirar en unos días.</p>
+                                    <button type="button" class="reserva__boton" data-confirmar>Confirmar turno</button>
+                                </div>
+
+                                <div class="reserva__confirmado" data-vista-confirmada hidden>
+                                    <span class="reserva__check" aria-hidden="true"></span>
+                                    <p class="reserva__listo">¡Turno confirmado!</p>
+                                    <p class="reserva__detalle" data-detalle></p>
+                                    <span class="reserva__google">Agregar a Google Calendar</span>
+                                    <button type="button" class="reserva__otro" data-otro-turno>Sacar otro turno</button>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="funcion funcion--invertida" data-revelar>
+                    <div class="funcion__texto">
+                        <p class="funcion__etiqueta">Agenda y fichas</p>
+                        <h3 class="funcion__titulo">Todo tu trabajo en un panel simple</h3>
+                        <p>
+                            Pensado para profesionales, no para informáticos. Ves tu semana de un vistazo y cada persona que atendés tiene su ficha, que se crea sola cuando reserva.
+                        </p>
+                        <ul class="lista">
+                            <li>Calendario por mes, semana o día, con turnos que se repiten cada semana.</li>
+                            <li>Historial de cada atención, con notas, fotos y PDF escaneados.</li>
+                            <li>Recordatorios por WhatsApp con un clic, sin costo extra.</li>
+                            <li>Documento de protección de datos listo para imprimir con los datos de cada persona.</li>
+                        </ul>
+                    </div>
+
+                    <figure class="maqueta maqueta--panel funcion__maqueta" role="img"
+                        aria-label="Ficha de una persona con su historial de turnos">
+                        <div class="ficha">
+                            <div class="ficha__cabecera">
+                                <span class="ficha__avatar">LM</span>
+                                <div>
+                                    <p class="ficha__nombre">Laura Méndez</p>
+                                    <p class="ficha__dato">11 4567 8910 · Llegó desde Instagram</p>
+                                </div>
+                            </div>
+                            <div class="ficha__resumen">
+                                <span><b>12</b> turnos</span>
+                                <span><b>Jue 26</b> próximo turno</span>
+                            </div>
+                            <p class="ficha__seccion">Historial</p>
+                            <ul class="ficha__historia">
+                                <li>
+                                    <span class="ficha__fecha">19 nov</span>
+                                    <span class="ficha__nota">Revisamos avances y próximos pasos.</span>
+                                    <span class="ficha__adjunto">notas-19-nov.pdf</span>
+                                </li>
+                                <li>
+                                    <span class="ficha__fecha">12 nov</span>
+                                    <span class="ficha__nota">Definimos objetivos para el mes.</span>
+                                </li>
+                                <li>
+                                    <span class="ficha__fecha">5 nov</span>
+                                    <span class="ficha__nota">Primera consulta: motivo y encuadre.</span>
+                                </li>
+                            </ul>
+                            <span class="ficha__whatsapp">Enviar recordatorio por WhatsApp</span>
+                        </div>
+                    </figure>
+                </article>
+
+                <article class="funcion" data-revelar>
+                    <div class="funcion__texto">
+                        <p class="funcion__etiqueta">Tu web</p>
+                        <h3 class="funcion__titulo">Una web profesional que te trae nuevas consultas</h3>
+                        <p>
+                            Elegís entre cinco diseños y cargás tus datos con un asistente paso a paso. Después cambiás
+                            textos, fotos y servicios cuando quieras, sin depender de nadie.
+                        </p>
+                        <ul class="lista">
+                            <li>Una sola página o varias secciones, como prefieras.</li>
+                            <li>Blog, preguntas frecuentes y botones de WhatsApp, llamada y email.</li>
+                            <li>Preparada para aparecer en Google.</li>
+                            <li>Enlace para Instagram y QR para tu sala de espera, para que reserven el próximo turno antes de irse.</li>
+                        </ul>
+                    </div>
+
+                    <figure class="maqueta maqueta--navegador funcion__maqueta" role="img"
+                        aria-label="Web pública de una profesional creada con ProAtiende">
+                        <div class="navegador__barra">
+                            <span class="navegador__punto"></span>
+                            <span class="navegador__punto"></span>
+                            <span class="navegador__punto"></span>
+                            <span class="navegador__direccion">anaruiz.com.ar</span>
+                        </div>
+                        <div class="sitio">
+                            <div class="sitio__nav">
+                                <span class="sitio__nombre">Ana Ruiz</span>
+                                <span class="sitio__enlaces">Sobre mí · Servicios · Blog</span>
+                                <span class="sitio__turno">Sacar turno</span>
+                            </div>
+                            <div class="sitio__portada">
+                                <div class="sitio__texto">
+                                    <p class="sitio__titulo">Acompañamiento psicológico cercano</p>
+                                    <p class="sitio__bajada">Lic. en Psicología · M.N. 12345 · Online y presencial</p>
+                                    <div class="sitio__botones">
+                                        <span class="sitio__boton sitio__boton--lleno">Sacar turno</span>
+                                        <span class="sitio__boton">WhatsApp</span>
+                                    </div>
+                                </div>
+                                <img class="sitio__foto" src="img/profesional-ejemplo.webp" alt="" width="330"
+                                    height="425" loading="lazy">
+                            </div>
+                        </div>
+                    </figure>
+                </article>
+
+                <div class="ademas" data-revelar>
+                    <h3 class="ademas__titulo">Y además</h3>
+                    <ul class="ademas__lista">
+                        <li>Modo vacaciones para pausar las reservas</li>
+                        <li>Buscador de fichas, turnos e historial</li>
+                        <li>Copias de seguridad descargables</li>
+                        <li>Panel en modo claro u oscuro</li>
+                        <li>Avisos por email configurables</li>
+                        <li>Funciona en celular, tablet y computadora</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="diferencias" aria-labelledby="diferencias-titulo">
+            <div class="contenedor">
+                <h2 class="diferencias__titulo" id="diferencias-titulo">Lo que nos diferencia</h2>
+                <div class="diferencias__lista">
+                    <div class="diferencia" data-revelar>
+                        <h3 class="diferencia__titulo">Sin comisión por turno</h3>
+                        <p>Pagás un abono fijo. Atiendas diez o doscientas personas por mes, el precio es el mismo.</p>
+                    </div>
+                    <div class="diferencia" data-revelar>
+                        <h3 class="diferencia__titulo">Tu marca, no la nuestra</h3>
+                        <p>Tu web lleva tu nombre y tu dominio. Quien te busca no ve un directorio lleno de otros profesionales.</p>
+                    </div>
+                    <div class="diferencia" data-revelar>
+                        <h3 class="diferencia__titulo">Tus datos son tuyos</h3>
+                        <p>Cada profesional tiene su propia base de datos, separada del resto. Si un día te vas, te
+                            llevás todo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion seguridad" id="seguridad" aria-labelledby="seguridad-titulo">
+            <div class="contenedor">
+                <header class="seccion__cabecera" data-revelar>
+                    <p class="antetitulo">Seguridad</p>
+                    <h2 class="seccion__titulo" id="seguridad-titulo">Tus datos y los de quienes atendés, protegidos</h2>
+                    <p class="seccion__bajada">
+                        Guardás información delicada. Por eso la cuidamos desde el primer día, sin que tengas que
+                        configurar nada.
+                    </p>
+                </header>
+
+                <div class="seguridad__lista">
+                    <div class="seguro" data-revelar>
+                        <h3 class="seguro__titulo">Notas cifradas</h3>
+                        <p>Lo que escribís en cada ficha se guarda cifrado. Ni mirando la base de datos se puede
+                            leer.</p>
+                    </div>
+                    <div class="seguro" data-revelar>
+                        <h3 class="seguro__titulo">Copia de seguridad diaria</h3>
+                        <p>Cada noche se hace una copia automática de toda tu información, para que nada se pierda.</p>
+                    </div>
+                    <div class="seguro" data-revelar>
+                        <h3 class="seguro__titulo">Solo vos entrás</h3>
+                        <p>Tu panel tiene un único usuario. Si alguien prueba contraseñas, el acceso se bloquea y te
+                            llega un aviso.</p>
+                    </div>
+                    <div class="seguro" data-revelar>
+                        <h3 class="seguro__titulo">Recuperación segura</h3>
+                        <p>Si olvidás tu contraseña, te llega un enlace que vence en una hora y sirve una sola vez.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion" id="como-empezar" aria-labelledby="pasos-titulo">
+            <div class="contenedor">
+                <header class="seccion__cabecera" data-revelar>
+                    <p class="antetitulo">Cómo empezar</p>
+                    <h2 class="seccion__titulo" id="pasos-titulo">De la primera charla a tu primer turno</h2>
+                    <p class="seccion__bajada">
+                        Te acompañamos en cada paso. No tenés que instalar nada ni saber de computadoras.
+                    </p>
+                </header>
+
+                <ol class="pasos">
+                    <li class="paso" data-revelar>
+                        <p class="paso__etiqueta">Una charla de 15 minutos</p>
+                        <h3 class="paso__titulo">Hablamos</h3>
+                        <p>Nos contás cómo trabajás y te recomendamos el plan que mejor te queda.</p>
+                        <ul class="paso__incluye">
+                            <li>Tus horarios y modalidades: online, presencial o las dos</li>
+                            <li>Los servicios que ofrecés y cuánto dura cada turno</li>
+                            <li>Si ya tenés web, dominio o redes</li>
+                        </ul>
+                    </li>
+                    <li class="paso" data-revelar>
+                        <p class="paso__etiqueta">Lo dejamos listo</p>
+                        <h3 class="paso__titulo">Armamos tu web y tu panel</h3>
+                        <p>Elegís el diseño según tu profesión y preparamos todo para que funcione desde el primer
+                            día.</p>
+                        <ul class="paso__incluye">
+                            <li>Tu foto, tus textos, servicios y preguntas frecuentes</li>
+                            <li>Horarios, duración de los turnos y descansos</li>
+                            <li>Textos legales y documento de protección de datos</li>
+                            <li>Tu dirección web y los avisos por email</li>
+                        </ul>
+                    </li>
+                    <li class="paso" data-revelar>
+                        <p class="paso__etiqueta">Una recorrida juntos</p>
+                        <h3 class="paso__titulo">Te mostramos cómo usarlo</h3>
+                        <p>Recorremos el panel con vos para que te sientas cómodo desde el primer turno.</p>
+                        <ul class="paso__incluye">
+                            <li>Agenda, calendario y turnos que se repiten cada semana</li>
+                            <li>La ficha y el historial de cada persona</li>
+                            <li>Recordatorios por WhatsApp con un clic</li>
+                            <li>La ayuda paso a paso, siempre a mano en el panel</li>
+                        </ul>
+                    </li>
+                    <li class="paso" data-revelar>
+                        <p class="paso__etiqueta">Desde ese mismo día</p>
+                        <h3 class="paso__titulo">Compartís tu enlace y recibís turnos</h3>
+                        <p>Tu web queda lista para recibir reservas a cualquier hora.</p>
+                        <ul class="paso__incluye">
+                            <li>Un enlace para la bio de Instagram y tu WhatsApp</li>
+                            <li>Un código QR para imprimir en tu lugar de atención</li>
+                            <li>Te ayudamos por WhatsApp cuando lo necesites</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <div class="pasos__cierre" data-revelar>
+                    <p>
+                        <b>Mientras tanto, seguís atendiendo como siempre.</b>
+                        Empezás a recibir turnos online cuando estés listo, sin cortar nada de lo que ya hacés.
+                    </p>
+                    <a class="boton boton--primario" href="#contacto" data-whatsapp-enlace
+                        data-mensaje="Hola, quiero empezar con ProAtiende.">Empezar con una charla</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion seccion--suave" id="planes" aria-labelledby="planes-titulo">
+            <div class="contenedor">
+                <header class="seccion__cabecera" data-revelar>
+                    <p class="antetitulo">Planes</p>
+                    <h2 class="seccion__titulo" id="planes-titulo">Elegí cómo querés empezar</h2>
+                    <p class="seccion__bajada">
+                        Todos incluyen la web, los turnos online y el panel completo. Contanos qué necesitás y te
+                        pasamos una cotización sin compromiso.
+                    </p>
+                </header>
+
+                <div class="planes">
+                    <article class="plan" data-revelar>
+                        <h3 class="plan__nombre">Inicial</h3>
+                        <p class="plan__direccion">tunombre.proatiende.com.ar</p>
+                        <ul class="lista plan__lista">
+                            <li>Web con turnos online</li>
+                            <li>Panel completo: agenda, fichas e historial</li>
+                            <li>Recordatorios por WhatsApp en un clic</li>
+                            <li>Te ayudamos por WhatsApp</li>
+                            <li class="plan__falta">Tu propio dominio<span class="sr-only"> (no incluido)</span></li>
+                            <li class="plan__falta">Diseños de autor y web de varias páginas<span class="sr-only"> (no incluido)</span></li>
+                            <li class="plan__falta">Blog para aparecer en Google<span class="sr-only"> (no incluido)</span></li>
+                            <li class="plan__falta">Carga inicial y avisos por email, hechos por nosotros<span class="sr-only"> (no incluido)</span></li>
+                            <li class="plan__falta">Diseño y secciones hechos para vos<span class="sr-only"> (no incluido)</span></li>
+                            <li class="plan__falta">Te pasamos el contenido de tu web actual<span class="sr-only"> (no incluido)</span></li>
+                        </ul>
+                        <a class="boton boton--secundario boton--bloque" href="#contacto" data-whatsapp-enlace
+                            data-mensaje="Hola, quiero una cotización del plan Inicial de ProAtiende.">Pedir cotización</a>
+                    </article>
+
+                    <article class="plan plan--destacado" data-revelar>
+                        <p class="plan__distintivo">Recomendado</p>
+                        <h3 class="plan__nombre">Profesional</h3>
+                        <p class="plan__direccion">tunombre.com.ar</p>
+                        <ul class="lista plan__lista">
+                            <li>Web con turnos online</li>
+                            <li>Panel completo: agenda, fichas e historial</li>
+                            <li>Recordatorios por WhatsApp en un clic</li>
+                            <li>Te ayudamos por WhatsApp</li>
+                            <li>Tu propio dominio</li>
+                            <li>Diseños de autor y web de varias páginas</li>
+                            <li>Blog para aparecer en Google</li>
+                            <li>Carga inicial y avisos por email, hechos por nosotros</li>
+                            <li class="plan__falta">Diseño y secciones hechos para vos<span class="sr-only"> (no incluido)</span></li>
+                            <li class="plan__falta">Te pasamos el contenido de tu web actual<span class="sr-only"> (no incluido)</span></li>
+                        </ul>
+                        <a class="boton boton--primario boton--bloque" href="#contacto" data-whatsapp-enlace
+                            data-mensaje="Hola, quiero una cotización del plan Profesional de ProAtiende.">Pedir cotización</a>
+                    </article>
+
+                    <article class="plan" data-revelar>
+                        <h3 class="plan__nombre">A medida</h3>
+                        <p class="plan__direccion">Para centros o necesidades especiales</p>
+                        <ul class="lista plan__lista">
+                            <li>Web con turnos online</li>
+                            <li>Panel completo: agenda, fichas e historial</li>
+                            <li>Recordatorios por WhatsApp en un clic</li>
+                            <li>Te ayudamos por WhatsApp</li>
+                            <li>Tu propio dominio</li>
+                            <li>Diseños de autor y web de varias páginas</li>
+                            <li>Blog para aparecer en Google</li>
+                            <li>Carga inicial y avisos por email, hechos por nosotros</li>
+                            <li>Diseño y secciones hechos para vos</li>
+                            <li>Te pasamos el contenido de tu web actual</li>
+                        </ul>
+                        <a class="boton boton--secundario boton--bloque" href="#contacto" data-whatsapp-enlace
+                            data-mensaje="Hola, quiero una cotización para una web a medida con ProAtiende.">Pedir cotización</a>
+                    </article>
+                </div>
+
+                <p class="planes__nota" data-revelar>
+                    ¿Te falta una sola función, como el blog? Sumala a tu plan Inicial como adicional:
+                    <a href="#contacto" data-whatsapp-enlace
+                        data-mensaje="Hola, tengo el plan Inicial de ProAtiende y quiero cotizar una función adicional.">te
+                        la cotizamos aparte</a>.
+                </p>
+            </div>
+        </section>
+
+        <section class="seccion" id="preguntas" aria-labelledby="preguntas-titulo">
+            <div class="contenedor contenedor--estrecho">
+                <header class="seccion__cabecera" data-revelar>
+                    <p class="antetitulo">Preguntas frecuentes</p>
+                    <h2 class="seccion__titulo" id="preguntas-titulo">Lo que suelen preguntarnos</h2>
+                </header>
+
+                <div class="preguntas">
+                    <details class="pregunta">
+                        <summary>¿Cuánto cuesta?</summary>
+                        <p>Depende de lo que necesites: el plan, si usás tu propio dominio y si preferís que carguemos
+                            todo nosotros. Escribinos y te pasamos una cotización sin compromiso. Es un abono fijo, sin
+                            comisión por turno.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Necesito saber de computación?</summary>
+                        <p>No. El panel está pensado para profesionales que no son expertos en tecnología, y te
+                            acompañamos en la carga inicial.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Mis pacientes o clientes tienen que registrarse o bajar una app?</summary>
+                        <p>No. Entran a tu web, eligen día y hora, y dejan su nombre y su teléfono. Nada más.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Sirve si atiendo online y presencial?</summary>
+                        <p>Sí. Cada modalidad tiene sus horarios y su duración, y las dos comparten la misma agenda,
+                            así que nunca se superponen.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Puedo seguir dando turnos por teléfono?</summary>
+                        <p>Sí. Los cargás desde el panel en segundos y el sistema evita que choquen con los que llegan
+                            por la web.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Puedo usar mi propio dominio?</summary>
+                        <p>Sí, con el plan Profesional. Si todavía no tenés uno, te ayudamos a registrarlo.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Los datos de las personas que atiendo están seguros?</summary>
+                        <p>Cada profesional tiene su propia base de datos, separada del resto. El acceso al panel lleva
+                            contraseña cifrada y se bloquea ante intentos fallidos, y la conexión siempre viaja cifrada.
+                        </p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Qué pasa si quiero dejar de usarlo?</summary>
+                        <p>Descargás una copia de todos tus datos desde el panel y te la llevás.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+            <div class="contenedor contacto__interior">
+                <div class="contacto__texto">
+                    <h2 class="contacto__titulo" id="contacto-titulo">Hablemos</h2>
+                    <p>Contanos a qué te dedicás y te mostramos cómo quedaría tu web.</p>
+                    <p class="contacto__alternativa">
+                        ¿Preferís verlo primero?
+                        <a href="https://demo.proatiende.com.ar" target="_blank" rel="noopener">Entrá a la demo</a>
+                    </p>
+                    <p class="contacto__alternativa">
+                        También podés escribirnos a
+                        <a href="mailto:hola@proatiende.com.ar" data-email-enlace>hola@proatiende.com.ar</a>
+                    </p>
+                </div>
+
+                <form class="formulario" data-formulario-contacto novalidate>
+                    <div class="campo">
+                        <label for="contacto-nombre">Tu nombre</label>
+                        <input id="contacto-nombre" name="nombre" type="text" autocomplete="name" required
+                            maxlength="80">
+                    </div>
+                    <div class="campo">
+                        <label for="contacto-profesion">Tu profesión</label>
+                        <select id="contacto-profesion" name="profesion" required>
+                            <option value="" selected disabled>Elegí tu profesión</option>
+                            <option>Psicología</option>
+                            <option>Nutrición</option>
+                            <option>Kinesiología</option>
+                            <option>Odontología</option>
+                            <option>Fonoaudiología</option>
+                            <option>Psicopedagogía</option>
+                            <option>Medicina</option>
+                            <option>Abogacía</option>
+                            <option>Contabilidad</option>
+                            <option>Coaching</option>
+                            <option>Otra profesión</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="contacto-mensaje">Mensaje <span class="campo__opcional">(opcional)</span></label>
+                        <textarea id="contacto-mensaje" name="mensaje" rows="4" maxlength="600"
+                            placeholder="Por ejemplo: atiendo tres días por semana en Palermo y quiero empezar a dar turnos online."></textarea>
+                    </div>
+                    <p class="formulario__estado" data-estado-formulario role="status" aria-live="polite"></p>
+                    <button type="submit" class="boton boton--primario boton--bloque" data-boton-enviar>Enviar</button>
+                    <p class="formulario__nota">Sin compromiso. Usamos tus datos solo para responderte.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor pie__interior">
+            <div class="pie__marca">
+                <img src="img/logo-claro.png" alt="ProAtiende" width="112" height="34" loading="lazy">
+                <p>Web y turnos online para profesionales.</p>
+            </div>
+            <nav aria-label="Pie de página">
+                <ul class="pie__enlaces">
+                    <li><a href="#funciones">Funciones</a></li>
+                    <li><a href="#planes">Planes</a></li>
+                    <li><a href="#preguntas">Preguntas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <p class="pie__derechos">© <span data-anio>2026</span> ProAtiende</p>
+        </div>
+    </footer>
+
+    <a class="whatsapp-flotante" href="#contacto" data-whatsapp-enlace
+        data-mensaje="Hola, quiero conocer ProAtiende." aria-label="Escribinos por WhatsApp">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+            <path fill="currentColor"
+                d="M16.04 3C8.86 3 3.02 8.82 3.02 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.75A13 13 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.8c-2.02 0-4-.54-5.72-1.58l-.41-.24-3.96 1.04 1.06-3.86-.27-.4A10.78 10.78 0 0 1 5.2 16c0-5.97 4.86-10.82 10.84-10.82 5.96 0 10.8 4.85 10.8 10.82 0 5.96-4.84 10.8-10.8 10.8Zm5.93-8.1c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.73.16-.22.33-.84 1.06-1.03 1.28-.19.22-.38.24-.7.08-.33-.16-1.38-.51-2.62-1.62-.97-.86-1.62-1.93-1.81-2.26-.19-.33-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.27-.63-.54-.55-.73-.56h-.62c-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.71 0 1.6 1.17 3.15 1.33 3.36.16.22 2.3 3.5 5.56 4.91.78.34 1.38.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.93-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.62-.38Z" />
+        </svg>
+    </a>
+
+    <script src="js/main.js?v=20261124c" defer></script>
+    <script src="js/muestra-turnos.js?v=20261124c" defer></script>
+    <script src="js/escena.js?v=20261124c" defer></script>
+</body>
+
+</html>

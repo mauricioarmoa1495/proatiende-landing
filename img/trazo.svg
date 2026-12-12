@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 24" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="trazo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22e8b4" stop-opacity="0.15"/>
+      <stop offset="0.35" stop-color="#1fd8b0"/>
+      <stop offset="1" stop-color="#12c9a0"/>
+    </linearGradient>
+  </defs>
+  <path d="M2 21C92 7 236 1 398 10C398 13 396 15 394 15C236 9 100 13 2 21Z" fill="url(#trazo)"/>
+</svg>
