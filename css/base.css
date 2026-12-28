@@ -60,6 +60,11 @@
     box-sizing: border-box;
 }
 
+/* Sin esto, el display de .boton le gana al atributo hidden. */
+[hidden] {
+    display: none !important;
+}
+
 html {
     font-size: 62.5%;
     scroll-behavior: smooth;

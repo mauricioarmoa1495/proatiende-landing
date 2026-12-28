@@ -13,6 +13,10 @@ const prepararEnlacesWhatsapp = () => {
         return;
     }
 
+    document.querySelectorAll('[data-solo-whatsapp]').forEach((boton) => {
+        boton.hidden = false;
+    });
+
     document.querySelectorAll('[data-whatsapp-enlace]').forEach((enlace) => {
         enlace.href = enlaceWhatsapp(enlace.dataset.mensaje || 'Hola, quiero conocer ProAtiende.');
         enlace.target = '_blank';

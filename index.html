@@ -27,10 +27,10 @@
 
     <link rel="preload" href="fonts/lexend-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/lexend-bold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/base.css?v=20261124c">
-    <link rel="stylesheet" href="css/secciones.css?v=20261124c">
-    <link rel="stylesheet" href="css/maquetas.css?v=20261124c">
-    <link rel="stylesheet" href="css/escena.css?v=20261124c">
+    <link rel="stylesheet" href="css/base.css?v=20261227a">
+    <link rel="stylesheet" href="css/secciones.css?v=20261227a">
+    <link rel="stylesheet" href="css/maquetas.css?v=20261227a">
+    <link rel="stylesheet" href="css/escena.css?v=20261227a">
 
     <script type="application/ld+json">
         {
@@ -79,10 +79,11 @@
                     <li><a href="#como-empezar">Cómo empezar</a></li>
                     <li><a href="#planes">Planes</a></li>
                     <li><a href="#preguntas">Preguntas</a></li>
+                    <li><a href="https://demo.proatiende.com.ar" target="_blank" rel="noopener">Ver la demo</a></li>
                 </ul>
-                <a class="boton boton--secundario boton--pequeno" href="#contacto" data-whatsapp-enlace
+                <a class="boton boton--secundario boton--pequeno" href="#contacto" data-solo-whatsapp hidden data-whatsapp-enlace
                     data-mensaje="Hola, quiero conocer ProAtiende.">WhatsApp</a>
-                <a class="boton boton--primario boton--pequeno" href="#contacto">Pedí una demo</a>
+                <a class="boton boton--primario boton--pequeno" href="#contacto">Hablemos</a>
             </nav>
         </div>
     </header>
@@ -102,7 +103,8 @@
                     <div class="portada__acciones">
                         <a class="boton boton--primario" href="https://demo.proatiende.com.ar" target="_blank"
                             rel="noopener">Ver la demo</a>
-                        <a class="boton boton--secundario" href="#contacto" data-whatsapp-enlace
+                        <a class="boton boton--secundario" href="#contacto">Hablemos</a>
+                        <a class="boton boton--secundario" href="#contacto" data-solo-whatsapp hidden data-whatsapp-enlace
                             data-mensaje="Hola, quiero conocer ProAtiende.">Escribinos por WhatsApp</a>
                     </div>
                 </div>
@@ -556,7 +558,7 @@
                         <p class="funcion__etiqueta">Tu web</p>
                         <h3 class="funcion__titulo">Una web profesional que te trae nuevas consultas</h3>
                         <p>
-                            Elegís entre cinco diseños y cargás tus datos con un asistente paso a paso. Después cambiás
+                            Elegís entre más de diez diseños y cargás tus datos con un asistente paso a paso. Después cambiás
                             textos, fotos y servicios cuando quieras, sin depender de nadie.
                         </p>
                         <ul class="lista">
@@ -608,6 +610,12 @@
                         <li>Funciona en celular, tablet y computadora</li>
                     </ul>
                 </div>
+
+                <div class="pasos__cierre" data-revelar>
+                    <p>Mirá una web hecha con ProAtiende y sacá un turno de prueba.</p>
+                    <a class="boton boton--primario" href="https://demo.proatiende.com.ar" target="_blank"
+                        rel="noopener">Ver la demo</a>
+                </div>
             </div>
         </section>
 
@@ -645,22 +653,23 @@
 
                 <div class="seguridad__lista">
                     <div class="seguro" data-revelar>
-                        <h3 class="seguro__titulo">Notas cifradas</h3>
-                        <p>Lo que escribís en cada ficha se guarda cifrado. Ni mirando la base de datos se puede
-                            leer.</p>
+                        <h3 class="seguro__titulo">Historias privadas</h3>
+                        <p>Cada profesional ve solo las historias que escribió. El resto del equipo no puede
+                            abrirlas.</p>
                     </div>
                     <div class="seguro" data-revelar>
                         <h3 class="seguro__titulo">Copia de seguridad diaria</h3>
                         <p>Cada noche se hace una copia automática de toda tu información, para que nada se pierda.</p>
                     </div>
                     <div class="seguro" data-revelar>
-                        <h3 class="seguro__titulo">Solo vos entrás</h3>
-                        <p>Tu panel tiene un único usuario. Si alguien prueba contraseñas, el acceso se bloquea y te
-                            llega un aviso.</p>
+                        <h3 class="seguro__titulo">Vos decidís quién entra</h3>
+                        <p>Trabajás por tu cuenta o sumás a tu equipo, y elegís qué puede hacer cada persona en el
+                            panel.</p>
                     </div>
                     <div class="seguro" data-revelar>
-                        <h3 class="seguro__titulo">Recuperación segura</h3>
-                        <p>Si olvidás tu contraseña, te llega un enlace que vence en una hora y sirve una sola vez.</p>
+                        <h3 class="seguro__titulo">Ingreso seguro</h3>
+                        <p>Entrás con tu cuenta de Google o con tu email. Si alguien prueba contraseñas, el acceso se
+                            bloquea por un tiempo.</p>
                     </div>
                 </div>
             </div>
@@ -717,7 +726,7 @@
                         <ul class="paso__incluye">
                             <li>Un enlace para la bio de Instagram y tu WhatsApp</li>
                             <li>Un código QR para imprimir en tu lugar de atención</li>
-                            <li>Te ayudamos por WhatsApp cuando lo necesites</li>
+                            <li>Te ayudamos cuando lo necesites</li>
                         </ul>
                     </li>
                 </ol>
@@ -752,7 +761,7 @@
                             <li>Web con turnos online</li>
                             <li>Panel completo: agenda, fichas e historial</li>
                             <li>Recordatorios por WhatsApp en un clic</li>
-                            <li>Te ayudamos por WhatsApp</li>
+                            <li>Te ayudamos cuando lo necesites</li>
                             <li class="plan__falta">Tu propio dominio<span class="sr-only"> (no incluido)</span></li>
                             <li class="plan__falta">Diseños de autor y web de varias páginas<span class="sr-only"> (no incluido)</span></li>
                             <li class="plan__falta">Blog para aparecer en Google<span class="sr-only"> (no incluido)</span></li>
@@ -772,7 +781,7 @@
                             <li>Web con turnos online</li>
                             <li>Panel completo: agenda, fichas e historial</li>
                             <li>Recordatorios por WhatsApp en un clic</li>
-                            <li>Te ayudamos por WhatsApp</li>
+                            <li>Te ayudamos cuando lo necesites</li>
                             <li>Tu propio dominio</li>
                             <li>Diseños de autor y web de varias páginas</li>
                             <li>Blog para aparecer en Google</li>
@@ -791,7 +800,7 @@
                             <li>Web con turnos online</li>
                             <li>Panel completo: agenda, fichas e historial</li>
                             <li>Recordatorios por WhatsApp en un clic</li>
-                            <li>Te ayudamos por WhatsApp</li>
+                            <li>Te ayudamos cuando lo necesites</li>
                             <li>Tu propio dominio</li>
                             <li>Diseños de autor y web de varias páginas</li>
                             <li>Blog para aparecer en Google</li>
@@ -852,8 +861,9 @@
                     </details>
                     <details class="pregunta">
                         <summary>¿Los datos de las personas que atiendo están seguros?</summary>
-                        <p>Cada profesional tiene su propia base de datos, separada del resto. El acceso al panel lleva
-                            contraseña cifrada y se bloquea ante intentos fallidos, y la conexión siempre viaja cifrada.
+                        <p>Cada profesional tiene su propia base de datos, separada del resto. Al panel se
+                            entra con Google o con email, el acceso se bloquea ante intentos fallidos y la conexión
+                            siempre viaja cifrada.
                         </p>
                     </details>
                     <details class="pregunta">
@@ -933,7 +943,7 @@
         </div>
     </footer>
 
-    <a class="whatsapp-flotante" href="#contacto" data-whatsapp-enlace
+    <a class="whatsapp-flotante" href="#contacto" data-solo-whatsapp hidden data-whatsapp-enlace
         data-mensaje="Hola, quiero conocer ProAtiende." aria-label="Escribinos por WhatsApp">
         <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
             <path fill="currentColor"
@@ -941,9 +951,9 @@
         </svg>
     </a>
 
-    <script src="js/main.js?v=20261124c" defer></script>
-    <script src="js/muestra-turnos.js?v=20261124c" defer></script>
-    <script src="js/escena.js?v=20261124c" defer></script>
+    <script src="js/main.js?v=20261227a" defer></script>
+    <script src="js/muestra-turnos.js?v=20261227a" defer></script>
+    <script src="js/escena.js?v=20261227a" defer></script>
 </body>
 
 </html>
