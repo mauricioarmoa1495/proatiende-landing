@@ -27,8 +27,8 @@
 
     <link rel="preload" href="fonts/lexend-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/lexend-bold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/base.css?v=20261124c">
-    <link rel="stylesheet" href="css/secciones.css?v=20261124c">
+    <link rel="stylesheet" href="css/base.css?v=20261227b">
+    <link rel="stylesheet" href="css/secciones.css?v=20261227b">
     <link rel="stylesheet" href="css/maquetas.css?v=20261124c">
     <link rel="stylesheet" href="css/escena.css?v=20261124c">
 
@@ -886,6 +886,11 @@
                             maxlength="80">
                     </div>
                     <div class="campo">
+                        <label for="contacto-telefono">Tu WhatsApp</label>
+                        <input id="contacto-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel"
+                            required maxlength="30" placeholder="Con código de área, ej.: 11 5555 0000">
+                    </div>
+                    <div class="campo">
                         <label for="contacto-profesion">Tu profesión</label>
                         <select id="contacto-profesion" name="profesion" required>
                             <option value="" selected disabled>Elegí tu profesión</option>
@@ -907,9 +912,14 @@
                         <textarea id="contacto-mensaje" name="mensaje" rows="4" maxlength="600"
                             placeholder="Por ejemplo: atiendo tres días por semana en Palermo y quiero empezar a dar turnos online."></textarea>
                     </div>
+                    <div hidden>
+                        <label for="contacto-sitio">No completar</label>
+                        <input id="contacto-sitio" name="sitio" type="text" tabindex="-1" autocomplete="off">
+                    </div>
                     <p class="formulario__estado" data-estado-formulario role="status" aria-live="polite"></p>
                     <button type="submit" class="boton boton--primario boton--bloque" data-boton-enviar>Enviar</button>
-                    <p class="formulario__nota">Sin compromiso. Usamos tus datos solo para responderte.</p>
+                    <p class="formulario__nota">Sin compromiso. Usamos tus datos solo para responderte.
+                        <a href="https://admin.proatiende.com.ar/privacidad" target="_blank" rel="noopener">Privacidad</a></p>
                 </form>
             </div>
         </section>
@@ -941,7 +951,7 @@
         </svg>
     </a>
 
-    <script src="js/main.js?v=20261124c" defer></script>
+    <script src="js/main.js?v=20261227b" defer></script>
     <script src="js/muestra-turnos.js?v=20261124c" defer></script>
     <script src="js/escena.js?v=20261124c" defer></script>
 </body>

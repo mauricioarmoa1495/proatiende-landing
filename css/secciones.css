@@ -828,6 +828,16 @@
     color: #087f66;
 }
 
+.formulario__estado--error {
+    color: #b42323;
+}
+
+.formulario__estado a,
+.formulario__nota a {
+    color: var(--azul-intenso);
+    text-decoration: underline;
+}
+
 .formulario__estado:empty {
     display: none;
 }

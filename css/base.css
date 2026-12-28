@@ -54,6 +54,11 @@
     --cabecera: 7.2rem;
 }
 
+/* Gana a los display de los componentes (botones, enlaces). */
+[hidden] {
+    display: none !important;
+}
+
 *,
 *::before,
 *::after {

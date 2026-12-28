@@ -13,6 +13,10 @@ const prepararEnlacesWhatsapp = () => {
         return;
     }
 
+    document.querySelectorAll('[data-solo-whatsapp]').forEach((enlace) => {
+        enlace.hidden = false;
+    });
+
     document.querySelectorAll('[data-whatsapp-enlace]').forEach((enlace) => {
         enlace.href = enlaceWhatsapp(enlace.dataset.mensaje || 'Hola, quiero conocer ProAtiende.');
         enlace.target = '_blank';
@@ -86,6 +90,29 @@ const limpiarErrores = (formulario) => {
     });
 };
 
+const enviarConsulta = (datos) => fetch('/api/v1/consultas', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos),
+});
+
+const mostrarAlternativas = (estado, texto) => {
+    const enlace = document.createElement('a');
+
+    if (numeroWhatsapp() !== '') {
+        enlace.href = enlaceWhatsapp(texto);
+        enlace.target = '_blank';
+        enlace.rel = 'noopener';
+        enlace.textContent = 'escribinos por WhatsApp';
+    } else {
+        enlace.href = enlaceEmail('Quiero conocer ProAtiende', texto);
+        enlace.textContent = 'escribinos por email';
+    }
+
+    estado.classList.add('formulario__estado--error');
+    estado.replaceChildren('No pudimos enviar tu consulta. Probá de nuevo o ', enlace, '.');
+};
+
 const prepararFormulario = () => {
     const formulario = document.querySelector('[data-formulario-contacto]');
 
@@ -95,49 +122,83 @@ const prepararFormulario = () => {
 
     const estado = formulario.querySelector('[data-estado-formulario]');
     const boton = formulario.querySelector('[data-boton-enviar]');
-    const porWhatsapp = numeroWhatsapp() !== '';
+    const campos = formulario.elements;
 
-    boton.textContent = porWhatsapp ? 'Enviar por WhatsApp' : 'Enviar por email';
-
-    formulario.addEventListener('submit', (evento) => {
+    formulario.addEventListener('submit', async (evento) => {
         evento.preventDefault();
+
+        if (boton.disabled) {
+            return;
+        }
+
         limpiarErrores(formulario);
+        estado.classList.remove('formulario__estado--error');
         estado.textContent = '';
 
-        const nombre = formulario.elements.nombre;
-        const profesion = formulario.elements.profesion;
-        const mensaje = formulario.elements.mensaje.value.trim();
-        const faltantes = [];
+        const errores = [];
+        const marcar = (campo, texto) => {
+            mostrarError(campo, texto);
+            errores.push(campo);
+        };
 
-        if (nombre.value.trim() === '') {
-            mostrarError(nombre, 'Escribí tu nombre.');
-            faltantes.push(nombre);
+        if (campos.nombre.value.trim() === '') {
+            marcar(campos.nombre, 'Escribí tu nombre.');
         }
 
-        if (profesion.value.trim() === '') {
-            mostrarError(profesion, 'Elegí tu profesión.');
-            faltantes.push(profesion);
+        if (campos.telefono.value.replace(/\D/g, '').length < 10) {
+            marcar(campos.telefono, 'Escribí tu WhatsApp con el código de área.');
         }
 
-        if (faltantes.length > 0) {
-            faltantes[0].focus();
+        if (campos.profesion.value.trim() === '') {
+            marcar(campos.profesion, 'Elegí tu profesión.');
+        }
+
+        if (errores.length > 0) {
+            errores[0].focus();
 
             return;
         }
 
-        const texto = [
-            'Hola, soy ' + nombre.value.trim() + ' (' + profesion.value.trim() + ').',
-            mensaje !== '' ? mensaje : 'Quiero conocer ProAtiende.',
-        ].join('\n');
+        const datos = {
+            nombre: campos.nombre.value.trim(),
+            telefono: campos.telefono.value.trim(),
+            profesion: campos.profesion.value.trim(),
+            mensaje: campos.mensaje.value.trim(),
+            sitio: campos.sitio.value,
+        };
+        const texto = 'Hola, soy ' + datos.nombre + ' (' + datos.profesion + ').\n'
+            + (datos.mensaje || 'Quiero conocer ProAtiende.');
 
-        const destino = porWhatsapp
-            ? enlaceWhatsapp(texto)
-            : enlaceEmail('Quiero conocer ProAtiende', texto);
+        boton.disabled = true;
+        boton.textContent = 'Enviando…';
 
-        window.open(destino, porWhatsapp ? '_blank' : '_self', 'noopener');
-        estado.textContent = porWhatsapp
-            ? 'Listo. Se abrió WhatsApp con tu mensaje: solo falta enviarlo.'
-            : 'Listo. Se abrió tu correo con el mensaje: solo falta enviarlo.';
+        try {
+            const respuesta = await enviarConsulta(datos);
+
+            if (respuesta.status === 422) {
+                const cuerpo = await respuesta.json();
+
+                Object.entries(cuerpo.error.fields).forEach(([nombre, detalle]) => {
+                    if (campos[nombre]) {
+                        marcar(campos[nombre], detalle + '.');
+                    }
+                });
+            }
+
+            if (errores.length > 0) {
+                errores[0].focus();
+            } else if (respuesta.ok) {
+                formulario.reset();
+                estado.textContent = 'Listo, recibimos tu consulta. Te escribimos pronto por WhatsApp.';
+            } else {
+                mostrarAlternativas(estado, texto);
+            }
+        } catch {
+            mostrarAlternativas(estado, texto);
+        } finally {
+            boton.disabled = false;
+            boton.textContent = 'Enviar';
+        }
     });
 };
 
