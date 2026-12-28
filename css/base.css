@@ -54,15 +54,15 @@
     --cabecera: 7.2rem;
 }
 
-/* Gana a los display de los componentes (botones, enlaces). */
-[hidden] {
-    display: none !important;
-}
-
 *,
 *::before,
 *::after {
     box-sizing: border-box;
+}
+
+/* Sin esto, el display de .boton le gana al atributo hidden. */
+[hidden] {
+    display: none !important;
 }
 
 html {

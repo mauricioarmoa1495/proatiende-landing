@@ -18,6 +18,11 @@ docker run --rm -p 8088:8080 proatiende/landing:local
 
 Abrir http://localhost:8088. Sin Docker alcanza con un servidor estático (`python -m http.server 8088`), pero sin las cabeceras de `docker/nginx.conf`.
 
+## WhatsApp
+
+Los botones de WhatsApp están ocultos mientras `data-whatsapp` (en el `<body>` de `index.html`) esté vacío. Para
+mostrarlos alcanza con cargar ahí el número con código de país y área, solo dígitos: `54911XXXXXXXX`.
+
 ## Publicarla en el k3s
 
 Igual que el resto de ProAtiende: push a `main` del proyecto GitLab `consult/proatiende-landing` y el pipeline

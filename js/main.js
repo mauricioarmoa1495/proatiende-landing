@@ -13,8 +13,8 @@ const prepararEnlacesWhatsapp = () => {
         return;
     }
 
-    document.querySelectorAll('[data-solo-whatsapp]').forEach((enlace) => {
-        enlace.hidden = false;
+    document.querySelectorAll('[data-solo-whatsapp]').forEach((boton) => {
+        boton.hidden = false;
     });
 
     document.querySelectorAll('[data-whatsapp-enlace]').forEach((enlace) => {

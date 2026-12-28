@@ -905,6 +905,21 @@
 
 /* ---------- Responsive ---------- */
 
+@media (min-width: 861px) and (max-width: 1080px) {
+    .cabecera__nav {
+        gap: 1.2rem;
+    }
+
+    .cabecera__enlaces {
+        gap: 1.2rem;
+    }
+
+    .cabecera__enlaces a {
+        font-size: 1.4rem;
+        white-space: nowrap;
+    }
+}
+
 @media (max-width: 1080px) {
     .pasos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
