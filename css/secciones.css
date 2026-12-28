@@ -394,7 +394,7 @@
     color: var(--marino);
 }
 
-.funcion__texto > p {
+.funcion__texto p:not([class]) {
     color: var(--texto-suave);
 }
 
